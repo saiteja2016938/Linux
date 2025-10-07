@@ -1,0 +1,98 @@
+Overview
+This project demonstrates my first steps in Linux kernel programming by building a tiny Hello/Goodbye kernel module in C. The aim was to learn how to write simple kernel-space code, compile it with the kernel build system, load and unload it on a running Ubuntu kernel, and read kernel log output with dmesg. The repository contains the module source, a Makefile to build the module, and screenshots that document the whole workflow inside an Ubuntu virtual machine.
+
+Environment Setup
+Platform: Ubuntu virtual machine (Multipass / VM)
+
+Distro and Kernel: Ubuntu 20.04 LTS; example kernel shown with uname -a
+
+Language: C
+
+Build System: Kernel build system via a simple Makefile
+
+Tools: gcc, make, linux-headers matching the running kernel, insmod, rmmod, dmesg, lsmod
+
+Program Structure
+module/module.c — minimal kernel module with init and exit functions
+
+module/Makefile — standard Makefile to build the module against the running kernel headers
+
+screenshots/ — images showing VM list, distro and kernel info, code in editor, and dmesg outputs
+
+What the Module Does
+On load the module prints a message to the kernel log: Hello, world!
+
+On unload the module prints a message to the kernel log: Goodbye, world!
+
+printk is used for logging; output appears in the kernel ring buffer and is viewed with dmesg
+
+The compiled module file is module.ko which the kernel can load and unload
+
+How to Build and Test
+Update and install tools on the guest:
+
+sudo apt update
+
+sudo apt install build-essential linux-headers-$(uname -r)
+
+Build the module:
+
+cd module
+
+make
+
+Load the module:
+
+sudo insmod module.ko
+
+Check kernel messages:
+
+dmesg | tail -n 20
+
+Confirm module is loaded:
+
+lsmod | grep module
+
+Remove the module:
+
+sudo rmmod module
+
+Verify unload message:
+
+dmesg | tail -n 20
+
+Common Notes and Troubleshooting
+Missing headers: Install linux-headers-$(uname -r) if make fails.
+
+Permissions: Use sudo for insmod and rmmod.
+
+No printk output in terminal: Kernel logs are shown with dmesg not standard shell output.
+
+Unsigned module warning: You may see module verification failed: signature missing on personal VMs; this is informational for unsigned modules.
+
+Screenshots to Include
+multipass_list.png — shows VM name, state, IPv4, and Ubuntu image version
+
+multipass_shell.png — shows lsb_release -a and uname -a outputs to confirm distro and kernel
+
+vscode_module_code.png — shows module.c open in the editor highlighting MODULE_*, module_init, and module_exit
+
+dmesg_load_unload.png — shows kernel log entries when the module is loaded and unloaded
+
+What I Learned
+How a kernel module lifecycle works (init and exit).
+
+How to use printk and read kernel logs with dmesg.
+
+How to build modules using the kernel build system and a Makefile.
+
+Why kernel headers must match the running kernel.
+
+Safe testing practices using a virtual machine to avoid harming the host.
+
+Developer
+Name: Erukondi Sai Teja
+
+Email: erukondisaiteja@gmail.com
+
+GitHub: github.com/saiteja2016938
