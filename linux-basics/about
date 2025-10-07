@@ -1,0 +1,35 @@
+# Basic Linux Commands
+
+As a fresher exploring Linux, I practiced fundamental terminal commands to understand how to navigate, manage files, and interact with the system. This repository contains examples and explanations of the commands I used.
+
+Commands Covered
+
+- `pwd` – Print working directory
+- `ls` – List files and directories
+- `cd` – Change directory
+- `mkdir` – Create new directory
+- `touch` – Create new file
+- `echo` – Display message or write to file
+- `cat` – View file contents
+- `rm` – Remove files or directories
+- `cp` – Copy files
+- `mv` – Move or rename files
+- `exit` – Close the terminal session
+
+## Sample Terminal Session
+
+bash
+mkdir linux_practice
+cd linux_practice
+touch file1.txt
+echo "Hello Linux!" > file1.txt
+cat file1.txt
+ls -l
+
+
+bash
+git init
+git add .
+git commit -m "Initial commit: Linux command showcase"
+git remote add origin https://github.com/saiteja2016938/linux-basics.git
+git push -u origin main
